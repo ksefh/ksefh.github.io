@@ -207,8 +207,8 @@ Une vidéo (.mp4, moins de 25 Mo pour l’envoyer depuis le navigateur) :
 <!-- ============ SNAKE ============ -->
 <style>
 .led{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px clamp(32px,6vw,96px);align-items:center}.led figure img{width:100%}.led h3+p+h3,.led p+h3{margin-top:26px}
-.ir{margin-top:clamp(40px,5vw,72px)}
-@media(max-width:820px){.led{grid-template-columns:minmax(0,1fr)}.led figure{max-width:460px}}
+.ir{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px clamp(32px,6vw,96px);align-items:start}.ir figure{max-width:480px;justify-self:end}.ir video{width:100%}
+@media(max-width:820px){.led,.ir{grid-template-columns:minmax(0,1fr)}.led figure,.ir figure{max-width:460px;justify-self:start}}
 </style>
 <section class="band black" id="snake">
   <div class="head">
@@ -217,19 +217,21 @@ Une vidéo (.mp4, moins de 25 Mo pour l’envoyer depuis le navigateur) :
     <ul><li><span class="fr">Microcontrôleurs, EPFL</span><span class="en" lang="en">Microcontrollers, EPFL</span></li><li><span class="fr">Printemps 2025, projet d’équipe</span><span class="en" lang="en">Spring 2025, team project</span></li><li><span class="fr">Assembleur AVR, ATmega128</span><span class="en" lang="en">AVR assembly, ATmega128</span></li></ul>
   </div>
   <div class="led">
-    <figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="media/snake.png"><img loading="lazy" src="media/snake.gif" width="680" height="812" alt="Matrice de 64 LED : le serpent mange des pommes rouges et passe du vert au bleu puis au rose ; l’écran affiche la couleur et la vitesse" data-en="64 LED matrix: the snake eats red apples and goes from green to blue to pink; the screen shows colour and speed"></picture></figure>
+    <figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="media/snake.png"><img loading="lazy" src="media/snake.gif" width="680" height="812" alt="Matrice de 64 LED : le serpent mange des pommes rouges et passe du vert au bleu puis au rose ; l’écran affiche la couleur et la vitesse" data-en="64 LED matrix: the snake eats red apples and goes from green to blue to pink; the screen shows colour and speed"></picture><figcaption><span class="fr"><b>Dans un émulateur.</b> Le programme final, dirigé par des messages de télécommande simulés et accéléré deux fois. Les LED et l’écran sont reconstruits à partir des signaux qu’il envoie.</span><span class="en" lang="en"><b>In an emulator.</b> The final program, steered by simulated remote messages, twice as fast. LEDs and screen are rebuilt from the signals it sends.</span></figcaption></figure>
     <div>
       <h3><span class="fr">Le projet</span><span class="en" lang="en">The project</span></h3>
       <p><span class="fr">Le cours fournissait une carte avec un microcontrôleur ATmega128 et toute une série de modules à y brancher : écran LCD, matrice de LED, récepteur infrarouge, servomoteur, haut-parleur… Nous en avons combiné trois : la matrice de 8 × 8 LED pour le terrain, le récepteur infrarouge et sa télécommande pour diriger le serpent, et l’écran LCD pour le menu.</span><span class="en" lang="en">The course provided a board with an ATmega128 microcontroller and a whole set of modules to plug into it: LCD screen, LED matrix, infrared receiver, servo motor, speaker… We combined three: the 8 × 8 LED matrix for the playing field, the infrared receiver and its remote to steer the snake, and the LCD screen for the menu.</span></p>
       <h3><span class="fr">Le jeu</span><span class="en" lang="en">The game</span></h3>
       <p><span class="fr">On dirige le serpent avec la télécommande ou les boutons de la carte. Chaque pomme l’allonge ; toucher un bord ou sa propre queue fait tout recommencer.</span><span class="en" lang="en">The snake is steered with the remote or the buttons on the board. Each apple makes it longer; touching an edge or its own tail starts everything over.</span></p>
       <p><span class="fr">L’écran LCD affiche le menu d’accueil, les réglages de couleur et de vitesse, puis, pendant la partie, le nombre de pommes mangées.</span><span class="en" lang="en">The LCD screen shows the welcome menu, the colour and speed settings, then, during the game, the number of apples eaten.</span></p>
-      <p class="note"><span class="fr">Images : le programme final, exécuté dans un émulateur d’ATmega128, dirigé par des messages de télécommande simulés et accéléré deux fois. Les LED et l’écran sont reconstruits à partir des signaux qu’il envoie.</span><span class="en" lang="en">Pictures: the final program running in an ATmega128 emulator, steered by simulated remote messages, twice as fast. LEDs and screen are rebuilt from the signals it sends.</span></p>
     </div>
   </div>
   <div class="ir">
+    <div>
     <h3><span class="fr">La télécommande infrarouge</span><span class="en" lang="en">The infrared remote</span></h3>
     <p><span class="fr">Dans l’équipe, je me suis occupé de cette partie : faire lire au microcontrôleur les commandes de la télécommande.</span><span class="en" lang="en">Within the team, I took care of this part: making the microcontroller read the remote’s commands.</span></p>
+    </div>
+    <figure><video data-auto src="media/snake-montage.mp4" poster="media/snake-montage.jpg" width="480" height="496" muted loop playsinline preload="none"></video><figcaption><span class="fr"><b>Sur la vraie carte.</b> Accéléré deux fois. L’écran LCD à gauche, la matrice de LED en haut : on joue avec la télécommande, et un bouton de la carte change la couleur du serpent.</span><span class="en" lang="en"><b>On the real board.</b> Twice as fast. LCD screen on the left, LED matrix at the top: the game is played with the remote, and a button on the board changes the snake’s colour.</span></figcaption></figure>
   </div>
 </section>
 
@@ -276,6 +278,11 @@ Une vidéo (.mp4, moins de 25 Mo pour l’envoyer depuis le navigateur) :
   addEventListener('hashchange',fromHash);
   bf.addEventListener('click',()=>{set(false);keep('fr')});
   be.addEventListener('click',()=>{set(true);keep('en')});
+}
+{ // Vidéos : lecture quand elles sont à l’écran, jamais si le système demande de réduire les animations
+  const vids=document.querySelectorAll('video[data-auto]');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) vids.forEach(v=>v.controls=true);
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting) v.play().catch(()=>{v.controls=true}); else v.pause()}),{threshold:.3}); vids.forEach(v=>io.observe(v))}
 }
 </script>
 </body>
